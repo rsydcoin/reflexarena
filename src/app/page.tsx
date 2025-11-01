@@ -77,7 +77,7 @@ export default function Home() {
       </div>
        <footer className="text-center py-4 text-sm text-muted-foreground mt-8">
         <Separator className="mb-4" />
-        <p>Powered by Firebase Studio & Linera Blockchain</p>
+        <p>Built on the Linera blockchain.</p>
       </footer>
     </main>
   );

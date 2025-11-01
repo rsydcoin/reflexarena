@@ -1,5 +1,5 @@
-# Firebase Studio
+# ReflexArena
 
-This is a NextJS starter in Firebase Studio.
+This is a Next.js project for a real-time reflex game.
 
-To get started, take a look at src/app/page.tsx.
+To get started, take a look at `src/app/page.tsx`.
