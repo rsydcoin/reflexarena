@@ -77,7 +77,7 @@ export default function Home() {
       </div>
        <footer className="text-center py-4 text-sm text-muted-foreground mt-8">
         <Separator className="mb-4" />
-        <p>Built on the Linera blockchain.</p>
+        <p>Built by <a href="https://x.com/RCoin43123" target = "_blank">Rosyidcoin</a> for submission to <strong><a href="https://app.akindo.io/wave-hacks/X4ZV12Z6GSMEkmOkX"> Linera Blockchain Projects</a></strong></p>
       </footer>
     </main>
   );
