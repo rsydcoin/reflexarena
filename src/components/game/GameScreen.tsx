@@ -2,17 +2,17 @@
 
 import { useGame } from '@/hooks/useGame';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { SymbolMap } from '@/components/icons';
 import { cn } from '@/lib/utils';
-import { Zap } from 'lucide-react';
+import { Zap, Square } from 'lucide-react';
 
 interface GameScreenProps {
   onNewScore: (score: number) => void;
 }
 
 export function GameScreen({ onNewScore }: GameScreenProps) {
-  const { status, symbol, reactionTime, message, startGame, clickTarget, showExplosion } = useGame({ onNewScore });
+  const { status, symbol, reactionTime, message, startGame, stopGame, clickTarget, showExplosion } = useGame({ onNewScore });
 
   const SymbolComponent = symbol ? SymbolMap[symbol.type] : null;
 
@@ -66,6 +66,14 @@ export function GameScreen({ onNewScore }: GameScreenProps) {
          )}
 
       </CardContent>
+       {status !== 'idle' && (
+        <CardFooter className="justify-center p-4 border-t">
+          <Button variant="destructive" onClick={stopGame}>
+            <Square className="mr-2 h-4 w-4" />
+            Stop Game
+          </Button>
+        </CardFooter>
+      )}
     </Card>
   );
 }

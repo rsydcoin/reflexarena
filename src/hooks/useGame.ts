@@ -15,6 +15,7 @@ export const useGame = ({ onNewScore }: UseGameProps) => {
   const [startTime, setStartTime] = useState<number | null>(null);
   const [reactionTime, setReactionTime] = useState<number | null>(null);
   const [showExplosion, setShowExplosion] = useState(false);
+  const [timeoutId, setTimeoutId] = useState<NodeJS.Timeout | null>(null);
 
   const message = useMemo(() => {
     switch (status) {
@@ -31,13 +32,21 @@ export const useGame = ({ onNewScore }: UseGameProps) => {
     }
   }, [status, reactionTime]);
 
+  const clearCurrentTimeout = () => {
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+      setTimeoutId(null);
+    }
+  };
+
   const prepareRound = useCallback(() => {
+    clearCurrentTimeout();
     setReactionTime(null);
     setShowExplosion(false);
     setStatus('waiting');
     
     const waitTime = Math.random() * 2000 + 1000; // 1-3 seconds
-    setTimeout(() => {
+    const newTimeoutId = setTimeout(() => {
       const newSymbol: GameSymbol = {
         type: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
         position: {
@@ -50,11 +59,19 @@ export const useGame = ({ onNewScore }: UseGameProps) => {
       setStatus('playing');
       setStartTime(Date.now());
     }, waitTime);
+    setTimeoutId(newTimeoutId);
   }, []);
 
   const startGame = useCallback(() => {
     prepareRound();
   }, [prepareRound]);
+
+  const stopGame = useCallback(() => {
+    clearCurrentTimeout();
+    setStatus('idle');
+    setSymbol(null);
+    setReactionTime(null);
+  }, []);
 
   const clickTarget = useCallback(() => {
     if (status !== 'playing' || startTime === null) return;
@@ -65,19 +82,18 @@ export const useGame = ({ onNewScore }: UseGameProps) => {
     onNewScore(time);
     setShowExplosion(true);
 
-    setTimeout(() => {
+    const newTimeoutId = setTimeout(() => {
       prepareRound();
     }, 2000); // Wait 2 seconds before next round
+    setTimeoutId(newTimeoutId);
   }, [status, startTime, onNewScore, prepareRound]);
 
   // Cleanup timers on unmount
   useEffect(() => {
     return () => {
-      // This is a common pattern to clear timeouts when the component unmounts.
-      // However, managing timeouts via ids can be complex.
-      // Since `prepareRound` is wrapped in useCallback, we can rely on React's lifecycle.
+      clearCurrentTimeout();
     };
   }, []);
 
-  return { status, symbol, reactionTime, message, startGame, clickTarget, showExplosion };
+  return { status, symbol, reactionTime, message, startGame, stopGame, clickTarget, showExplosion };
 };
